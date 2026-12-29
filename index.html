@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#101a1d" />
+  <title>EVERYWHERE — A life in motion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="3D city game world"></canvas>
+    <div class="world-vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Everywhere home"><span class="brand-mark"><i></i><i></i><i></i></span><span>EVERYWHERE<span class="brand-dot">.</span><small>A LIFE IN MOTION</small></span></a>
+      <div class="top-center"><span class="live-dot"></span><span>LIVE CITY</span><span class="top-divider"></span><span id="clock">09:41 AM</span></div>
+      <div class="profile"><button class="icon-button" id="sound-btn" title="Sound on/off" aria-label="Toggle sound"><span id="sound-icon">♪</span></button><button class="icon-button" id="settings-btn" title="Settings" aria-label="Settings">⚙</button><div class="profile-avatar">J</div><div class="profile-copy"><b>Jordan Lee</b><span>LEVEL <strong id="level">03</strong></span></div><span class="chevron">⌄</span></div>
+    </header>
+
+    <section class="left-rail" aria-label="Main navigation">
+      <button class="rail-button active" data-tab="world" title="World"><span>⌖</span></button>
+      <button class="rail-button" data-tab="missions" title="Missions"><span>▤</span><i class="rail-badge"></i></button>
+      <button class="rail-button" data-tab="wardrobe" title="Wardrobe"><span>♧</span></button>
+      <button class="rail-button" data-tab="garage" title="Garage"><span>▱</span></button>
+      <div class="rail-spacer"></div>
+      <button class="rail-button" id="map-toggle" title="Expand map"><span>▦</span></button>
+    </section>
+
+    <section class="hud-left">
+      <div class="welcome"><div class="eyebrow"><span class="eyebrow-line"></span>MONDAY · OCTOBER 14</div><h1>Your city.<br><em>Your story.</em></h1><p>Take the long way. See where it leads.</p></div>
+      <div class="weather-card"><div class="weather-icon" id="weather-icon">☀</div><div><b id="weather-name">Clear skies</b><span><strong id="temperature">22°</strong> · <span id="weather-detail">A perfect day to wander</span></span></div><div class="weather-pill">LIVE</div></div>
+      <div class="mission-card" id="mission-card"><div class="card-head"><div><span class="section-kicker">TODAY'S PICK</span><span class="mission-tag">DAILY</span></div><button class="dots" aria-label="More mission options">···</button></div><div class="mission-title-row"><div class="mission-icon">↗</div><div><h2 id="mission-title">A little detour</h2><p id="mission-description">Deliver a parcel to the waterfront</p></div></div><div class="mission-progress"><div class="progress-track"><span id="progress-fill"></span></div><span id="progress-label">0 / 1</span></div><div class="mission-foot"><span class="reward"><span class="coin">✦</span> <b id="reward-amount">250</b> credits</span><button class="text-action" id="mission-action">ACCEPT <span>→</span></button></div></div>
+      <div class="neighborhood"><div class="neighborhood-pin">⌖</div><div><span class="section-kicker">YOU'RE IN</span><b>Old Town <span>·</span> West District</b></div><button id="neighborhood-info" aria-label="Neighborhood details">i</button></div>
+    </section>
+
+    <section class="hud-right">
+      <div class="wallet-card"><span class="wallet-icon">✦</span><div><span>YOUR BALANCE</span><b id="wallet">2,450 <small>CR</small></b></div><button id="wallet-add" title="Earn credits">＋</button></div>
+      <div class="minimap-card"><div class="map-heading"><span>NEARBY</span><button id="expand-map">⌗</button></div><div class="mini-map" id="mini-map"><div class="map-grid"></div><span class="map-road r1"></span><span class="map-road r2"></span><span class="map-road r3"></span><span class="map-water"></span><span class="map-park"></span><span class="map-dest" id="map-dest">◆</span><span class="map-player">▲</span><span class="map-label label-1">OLD TOWN</span><span class="map-label label-2">RIVER WALK</span></div><div class="map-footer"><span><i class="map-dot"></i> <b id="destination-name">HARBOR MARKET</b></span><span id="distance">0.8 km</span></div></div>
+      <div class="social-card"><div class="social-head"><span>AROUND YOU</span><span class="online-count"><i></i> 1,284 ONLINE</span></div><div class="friend-row"><div class="friend-avatars"><span class="friend f1">M</span><span class="friend f2">A</span><span class="friend f3">+</span></div><div><b>People are out exploring</b><span>Say hello to someone nearby.</span></div><button id="social-open">→</button></div></div>
+    </section>
+
+    <div class="bottom-left"><div class="objective-pin">◆</div><div><span class="section-kicker">NEARBY SPOT</span><b id="spot-name">Café Morrow <span>· 120 m</span></b></div><button class="navigate-btn" id="navigate">LET'S GO <span>↗</span></button></div>
+    <div class="bottom-center"><div class="move-hint"><span class="keycap">W</span><span class="keycap-row"><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span></span><span class="hint-label">MOVE</span></div><span class="hint-separator"></span><div class="key-hint"><span class="keycap wide">SPACE</span><span class="hint-label">JUMP</span></div><div class="key-hint"><span class="keycap">E</span><span class="hint-label">INTERACT</span></div><div class="key-hint"><span class="keycap">V</span><span class="hint-label">VEHICLE</span></div></div>
+    <div class="bottom-right"><button class="quick-btn" id="quick-vehicle"><span class="quick-icon">⌁</span><span><b>Get in your car</b><small>PERSONAL VEHICLE</small></span><span class="quick-arrow">→</span></button></div>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="interaction-prompt" id="interaction-prompt"><span class="keycap">E</span><span>Interact</span></div>
+    <div class="touch-controls" id="touch-controls"><div class="joystick" id="joystick"><div class="joy-knob"></div></div><button id="touch-jump">↑</button><button id="touch-interact">E</button><button id="touch-vehicle">🚘</button></div>
+
+    <div class="modal-backdrop" id="modal-backdrop">
+      <section class="modal" id="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modal-close" aria-label="Close">×</button><div id="modal-content"></div></section>
+    </div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
