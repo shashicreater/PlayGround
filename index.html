@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111c1b" />
+  <title>EVERYDAY — Your life, your city</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <div id="world" aria-label="3D playable city"></div>
+    <div class="world-vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Everyday home"><span class="brand-mark"><i></i><i></i><i></i></span><span>EVERYDAY<small>YOUR LIFE. YOUR CITY.</small></span></a>
+      <div class="top-center"><span class="live-dot"></span><span>LIVE CITY</span><b>·</b><span id="weather-label">CLEAR SKIES</span></div>
+      <div class="top-actions"><button class="icon-btn" id="sound-toggle" aria-label="Toggle sound"><span>♫</span></button><button class="profile-chip" id="profile-open"><span class="avatar">J</span><span>JAMIE PARK<small>LEVEL <b id="level">01</b></small></span><span class="chevron">⌄</span></button></div>
+    </header>
+
+    <section class="left-stack">
+      <div class="location-pill"><span class="pin-icon">⌖</span><div><strong id="district-name">OLD TOWN</strong><small>WESTBRIDGE · 08:24 AM</small></div><span class="sun-icon">☀</span></div>
+      <div class="welcome-card" id="welcome-card"><button class="close-card" id="welcome-close">×</button><span class="eyebrow">A CITY THAT'S YOURS</span><h1>Make today<br>your own.</h1><p>A little exploring goes a long way. The whole city is yours to discover.</p><button class="primary-btn" id="start-exploring">LET'S GO <span>↗</span></button><div class="welcome-foot"><span class="tiny-avatar">J</span><span>Welcome home, Jamie</span><span class="sparkle">✳</span></div></div>
+      <div class="minimap-card"><div class="map-head"><span>YOUR NEIGHBOURHOOD</span><button id="map-expand" aria-label="Expand map">↗</button></div><div class="map-canvas" id="minimap"><svg viewBox="0 0 220 130" preserveAspectRatio="none" aria-hidden="true"><rect width="220" height="130" fill="#e9e8db"/><path d="M0 38H220M0 91H220M49 0V130M110 0V130M172 0V130" stroke="#fff" stroke-width="11"/><path d="M0 38H220M0 91H220M49 0V130M110 0V130M172 0V130" stroke="#d9d7c8" stroke-width="1" stroke-dasharray="4 5"/><rect x="57" y="9" width="45" height="22" rx="3" fill="#9fbd9b"/><rect x="118" y="47" width="44" height="37" rx="3" fill="#c8c5b5"/><rect x="57" y="99" width="45" height="23" rx="3" fill="#d9b99d"/><rect x="177" y="48" width="38" height="36" rx="3" fill="#c5d2bb"/><circle cx="110" cy="65" r="5" fill="#e17e5c" stroke="white" stroke-width="2" id="map-player"/></svg><span class="map-label label-park">RIVERSIDE PARK</span><span class="map-label label-cafe">MORNING BIRD</span><span class="map-label label-you">YOU ARE HERE</span><div id="map-markers"></div></div><div class="map-foot"><span><i class="legend-dot you"></i> YOU</span><span><i class="legend-dot"></i> PLACES</span><span>WESTBRIDGE <b>⌄</b></span></div></div>
+    </section>
+
+    <section class="right-stack">
+      <div class="wallet-card"><div class="wallet-top"><span>YOUR WALLET</span><button id="wallet-more">•••</button></div><div class="cash-line"><span class="currency">$</span><strong id="money">1,250</strong><span class="cash-change">+ <b id="earned">0</b> today</span></div><div class="wallet-divider"></div><div class="wallet-bottom"><span><i class="coin-dot"></i> Westbridge credits</span><button id="wallet-jobs">EARN MORE&nbsp; ↗</button></div></div>
+      <div class="mission-card"><div class="mission-title"><div><span class="eyebrow">TODAY'S LITTLE ADVENTURE</span><h2 id="mission-title">A warm welcome</h2></div><span class="mission-stamp">✳</span></div><p id="mission-copy">Take a stroll around Old Town and say hello to the neighbourhood.</p><div class="progress-track"><i id="mission-progress"></i></div><div class="mission-bottom"><span id="mission-status">0 / 3 STOPS</span><span class="reward">+$<b id="mission-reward">150</b></span></div></div>
+      <div class="nearby-card" id="nearby-card"><div class="nearby-icon">⌖</div><div><span class="eyebrow">NEARBY</span><strong id="nearby-title">Morning Bird Café</strong><small id="nearby-desc">A good day starts here.</small></div><button id="interact-button">VISIT&nbsp; <span>↗</span></button></div>
+    </section>
+
+    <div class="bottom-bar"><div class="movement-hint"><span class="key-cluster"><kbd>W</kbd><span><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></span><span>TO MOVE</span><i></i><kbd>SHIFT</kbd><span>TO RUN</span><i></i><kbd>E</kbd><span>INTERACT</span></div><div class="bottom-center"><span class="day-icon">◷</span><span id="clock">08:24</span><span class="weather-mini">☀</span><span>22°</span></div><div class="quick-actions"><button class="quick-btn" id="wardrobe-button"><span>◇</span> STYLE</button><button class="quick-btn" id="phone-button"><span>▤</span> PHONE <i class="notif"></i></button><button class="quick-btn" id="settings-button"><span>⚙</span> SETTINGS</button></div></div>
+    <div class="toast" id="toast"></div>
+    <div class="interact-hint" id="interact-hint"><kbd>E</kbd> <span>INTERACT</span></div>
+    <div class="mobile-controls" id="mobile-controls"><div class="joystick" id="joystick"><span></span></div><div class="mobile-actions"><button id="mobile-run">RUN</button><button id="mobile-action">E</button></div></div>
+    <div class="modal-backdrop" id="modal-backdrop"><section class="modal" id="modal"><button class="modal-close" id="modal-close">×</button><div id="modal-content"></div></section></div>
+    <div class="loading-screen" id="loading-screen"><div class="loader-mark"><i></i><i></i><i></i></div><span>SETTING UP YOUR CITY</span><small>WESTBRIDGE · EVERYDAY</small></div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
